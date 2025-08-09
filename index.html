@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KapıCari - Demo PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>KapıCari (Demo)</h1>
+    <button id="installBtn" style="display:none">Uygulamayı Yükle</button>
+  </header>
+
+  <main>
+    <section id="dashboard">
+      <h2>Panoya</h2>
+      <div id="summary">Yükleniyor...</div>
+      <button id="newCariBtn">Yeni Cari Ekle</button>
+      <button id="newOrderBtn">Yeni Sipariş (Demo)</button>
+    </section>
+
+    <section id="cariSection" class="hidden">
+      <h2>Cariler</h2>
+      <div id="cariList"></div>
+      <button id="backFromCari">Geri</button>
+    </section>
+
+    <section id="cariForm" class="hidden">
+      <h2>Yeni Cari</h2>
+      <label>İsim <input id="cariName"></label>
+      <label>Telefon <input id="cariPhone"></label>
+      <label>Adres <input id="cariAddress"></label>
+      <label>Vergi No <input id="cariTax"></label>
+      <button id="saveCari">Kaydet</button>
+      <button id="cancelCari">İptal</button>
+    </section>
+
+    <section id="cariDetail" class="hidden">
+      <h2 id="cariTitle"></h2>
+      <div id="cariInfo"></div>
+      <h3>Hesap Hareketleri</h3>
+      <div id="movements"></div>
+      <label>Tutar <input id="movAmount" type="number"></label>
+      <label>Tür <select id="movType"><option value="alacak">Alacak</option><option value="borc">Borç</option></select></label>
+      <button id="addMov">Ekle</button>
+      <button id="backToList">Geri</button>
+    </section>
+
+    <section id="orderSection" class="hidden">
+      <h2>Sipariş Oluştur (Basit)</h2>
+      <label>Cari seçin <select id="orderCari"></select></label>
+      <label>Model <input id="orderModel" value="Panel Kapı"></label>
+      <label>Adet <input id="orderQty" type="number" value="1"></label>
+      <button id="createOrder">Sipariş Oluştur</button>
+      <div id="orderMsg"></div>
+      <button id="backOrder">Geri</button>
+    </section>
+  </main>
+
+  <footer>
+    <small>KapıCari Demo — Veriler cihazınızda (localStorage) saklanır. KVKK örnek not: müşteri verilerini gizli tutun.</small>
+  </footer>
+
+<script src="app.js"></script>
+</body>
+</html>
